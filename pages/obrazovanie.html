@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Образование - ЦПК «ПрофиПуть»</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Дополнительные стили для страницы образования */
+        .education-section {
+            margin-bottom: 50px;
+        }
+        
+        .education-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            color: var(--dark-green);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .education-header i {
+            font-size: 32px;
+            margin-right: 20px;
+            color: var(--orange);
+            background-color: rgba(255, 102, 0, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        
+        .education-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .intro-text {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--light-green);
+        }
+        
+        .intro-text p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .intro-text p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .programs-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 50px;
+        }
+        
+        .programs-list li {
+            margin-bottom: 20px;
+            padding: 25px;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 4px solid var(--orange);
+        }
+        
+        .programs-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .program-title {
+            font-weight: 600;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .program-title i {
+            margin-right: 12px;
+            color: var(--orange);
+        }
+        
+        .program-details {
+            color: #666;
+            margin-bottom: 15px;
+            padding-left: 35px;
+        }
+        
+        .documents-section {
+            margin-top: 60px;
+        }
+        
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .document-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid var(--light-green);
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .document-icon {
+            font-size: 2.5rem;
+            color: var(--orange);
+            margin-bottom: 20px;
+        }
+        
+        .document-card h3 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            min-height: 60px;
+        }
+        
+        .document-card .download-btn {
+            margin-top: auto;
+            background-color: var(--orange);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .document-card .download-btn:hover {
+            background-color: #e55c00;
+        }
+        
+        @media (max-width: 768px) {
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .education-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .education-header i {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .program-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo-container">
+                    <a href="../index.html">
+                        <img src="../images/logo.png" alt="ЦПК «ПрофиПуть»" class="logo-img">
+                    </a>
+                </div>
+                <nav>
+                    <ul>
+                        <li>
+                            <a href="../about.html">Сведения об организации</a>
+                            <div class="dropdown-content">
+                                <a href="osnovnye-svedeniya.html">Основные сведения</a>
+                                <a href="struktura.html">Структура и органы управления</a>
+                                <a href="dokumenty.html">Документы</a>
+                                <a href="obrazovanie.html" class="active">Образование</a>
+                                <a href="rukovodstvo.html">Руководство. Педагогический состав</a>
+                                <a href="materialnaya-baza.html">Материально-техническое обеспечение</a>
+                                <a href="platnye-uslugi.html">Платные образовательные услуги</a>
+                                <a href="finansovaya-deyatelnost.html">Финансово-хозяйственная деятельность</a>
+                                <a href="vakantnye-mesta.html">Вакантные места для приема</a>
+                                <a href="dostupnaya-sreda.html">Доступная среда</a>
+                                <a href="mezhdunarodnoe-sotrudnichestvo.html">Международное сотрудничество</a>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="../services.html">Услуги центра</a>
+                            <div class="dropdown-content">
+                                <a href="kursy-povysheniya-kvalifikacii.html">Курсы повышения квалификации</a>
+                                <a href="praktikumy.html">Практикумы</a>
+                                <a href="kursy-dlya-roditeley.html">Курсы для родителей</a>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="../cooperation.html">Сотрудничество</a>
+                            <div class="dropdown-content">
+                                <a href="dlya-specialistov.html">Для специалистов</a>
+                                <a href="dlya-organizaciy.html">Для организаций</a>
+                                <a href="partnerstvo.html">Партнерство</a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="main-info">
+        <div class="container">
+            <div class="info-card">
+                <div class="education-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Образование</h2>
+                </div>
+                
+                <div class="education-section">
+                    <div class="intro-text">
+                        <p>ЦПК «ПрофиПуть» реализует следующие программы в соответствии с календарным планом курсов повышения квалификации на 2025-2026 учебный год:</p>
+                    </div>
+                    
+                    <ul class="programs-list">
+                        <li>
+                            <div class="program-title">
+                                <i class="fas fa-certificate"></i>
+                                Лицензия на образовательную деятельность
+                            </div>
+                            <div class="program-details">
+                                № 1988-П от 21.02.2022 г. на осуществление образовательной деятельности
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <div class="program-title">
+                                <i class="fas fa-book"></i>
+                                Дополнительная программа повышения квалификации "Дисграфия-нарушение письма у младших школьников: выявление и коррекционная работа"
+                            </div>
+                            <div class="program-details">
+                                Программа направлена на формирование компетенций в области выявления и коррекции нарушений письма у детей младшего школьного возраста.
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <div class="program-title">
+                                <i class="fas fa-child"></i>
+                                Дополнительная программа повышения квалификации «Сенсорное развитие детей». Модуль I «Теоретические основы метода сенсорной интеграции»
+                            </div>
+                            <div class="program-details">
+                                Теоретический модуль, посвященный основам сенсорной интеграции и ее роли в развитии ребенка.
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <div class="program-title">
+                                <i class="fas fa-search"></i>
+                                Дополнительная программа повышения квалификации «Сенсорное развитие детей». Модуль II «Диагностика сенсорной интеграции»
+                            </div>
+                            <div class="program-details">
+                                Практический модуль, focusing на методах диагностики нарушений сенсорной интеграции.
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <div class="program-title">
+                                <i class="fas fa-comment-dots"></i>
+                                Дополнительная программа повышения квалификации «Практика логопеда»
+                            </div>
+                            <div class="program-details">
+                                Программа для логопедов, aimed на совершенствование практических навыков коррекционной работы.
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <div class="program-title">
+                                <i class="fas fa-brain"></i>
+                                Дополнительная программа повышения квалификации «Практика психолого-педагогическая»
+                            </div>
+                            <div class="program-details">
+                                Программа для психологов и педагогов, focused на практические аспекты психолого-педагогического сопровождения.
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <div class="program-title">
+                                <i class="fas fa-hand-holding-heart"></i>
+                                Дополнительная программа повышения квалификации «Логопедический массаж»
+                            </div>
+                            <div class="program-details">
+                                Специализированный курс по техникам логопедического массажа для коррекции речевых нарушений.
+                            </div>
+                        </li>
+                        
+                        <li>
+                            <div class="program-title">
+                                <i class="fas fa-hands"></i>
+                                Дополнительная программа повышения квалификации «Логопедический вибромассаж»
+                            </div>
+                            <div class="program-details">
+                                Курс по современным методикам вибромассажа в логопедической практике.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="documents-section">
+                    <div class="education-header">
+                        <i class="fas fa-file-download"></i>
+                        <h2>Утвержденные образовательные программы</h2>
+                    </div>
+                    
+                    <div class="documents-grid">
+                        <div class="document-card">
+                            <div class="document-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Утвержденный календарный план</h3>
+                            <a href="../documents/kalendarnyy-plan-2025-2026.pdf" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Скачать
+                            </a>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="document-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <h3>Лицензия на образовательную деятельность</h3>
+                            <a href="../documents/licenziya-obrazovatelnaya-deyatelnost.pdf" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Скачать
+                            </a>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="document-icon">
+                                <i class="fas fa-baby"></i>
+                            </div>
+                            <h3>Программа "Сенсорное развитие детей"</h3>
+                            <a href="../documents/programma-sensornoe-razvitie-detej.pdf" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Скачать
+                            </a>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="document-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h3>Программа "Практика логопеда"</h3>
+                            <a href="../documents/programma-praktika-logopeda.pdf" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Скачать
+                            </a>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="document-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3>Программа "Практика психолого-педагогическая"</h3>
+                            <a href="../documents/programma-psihologo-pedagogicheskaya.pdf" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Скачать
+                            </a>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="document-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h3>Программа "Логопедический массаж"</h3>
+                            <a href="../documents/programma-logopedicheskiy-massazh.pdf" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Скачать
+                            </a>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="document-icon">
+                                <i class="fas fa-wave-square"></i>
+                            </div>
+                            <h3>Программа "Логопедический вибромассаж"</h3>
+                            <a href="../documents/programma-logopedicheskiy-vibromassazh.pdf" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Скачать
+                            </a>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="document-icon">
+                                <i class="fas fa-pencil-alt"></i>
+                            </div>
+                            <h3>Программа "Дисграфия-нарушение письма у младших школьников"</h3>
+                            <a href="../documents/programma-disgrafiya-narushenie-pisma.pdf" class="download-btn" target="_blank">
+                                <i class="fas fa-download"></i> Скачать
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 167000, г. Сыктывкар, ул. Интернациональная, д. 222</p>
+                        <p><i class="fas fa-phone"></i> 8-996-113-16-38</p>
+                        <p><i class="fas fa-phone"></i> 8-912-867-37-37</p>
+                        <p><i class="fas fa-envelope"></i> rostfranchising@gmail.com</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Понедельник - четверг: с 9.00 до 17.15</p>
+                    <p>Пятница: с 9.00 до 17.00</p>
+                    <p>Перерыв: с 13.00 до 14.00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Мы в соцсетях</h3>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-vk"></i></a>
+                    </div>
+                    <p style="margin-top: 20px;">Ждем Вас! Будем рады ответить на ваши вопросы</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 Copyright: Центр повышения квалификации «ПрофиПуть»</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

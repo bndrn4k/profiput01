@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документы - ЦПК «ПрофиПуть»</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Дополнительные стили для страницы документов */
+        .documents-container {
+            margin-bottom: 50px;
+        }
+        
+        .documents-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            color: var(--dark-green);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .documents-header i {
+            font-size: 32px;
+            margin-right: 20px;
+            color: var(--orange);
+            background-color: rgba(255, 102, 0, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        
+        .documents-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .documents-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .documents-list li {
+            margin-bottom: 15px;
+            padding: 20px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 4px solid var(--orange);
+        }
+        
+        .documents-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .documents-list a {
+            color: var(--dark-green);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .documents-list a:hover {
+            color: var(--orange);
+        }
+        
+        .documents-list i {
+            color: var(--orange);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            min-width: 25px;
+        }
+        
+        .document-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .document-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .document-details {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .document-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .download-btn {
+            background-color: var(--orange);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .download-btn:hover {
+            background-color: #e55c00;
+            color: white;
+        }
+        
+        .download-btn i {
+            color: white;
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .documents-list a {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .document-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .documents-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .documents-header i {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo-container">
+                    <a href="../index.html">
+                        <img src="../images/logo.png" alt="ЦПК «ПрофиПуть»" class="logo-img">
+                    </a>
+                </div>
+                <nav>
+                    <ul>
+                        <li>
+                            <a href="../about.html">Сведения об организации</a>
+                            <div class="dropdown-content">
+                                <a href="osnovnye-svedeniya.html">Основные сведения</a>
+                                <a href="struktura.html">Структура и органы управления</a>
+                                <a href="dokumenty.html" class="active">Документы</a>
+                                <a href="obrazovanie.html">Образование</a>
+                                <a href="rukovodstvo.html">Руководство. Педагогический состав</a>
+                                <a href="materialnaya-baza.html">Материально-техническое обеспечение</a>
+                                <a href="platnye-uslugi.html">Платные образовательные услуги</a>
+                                <a href="finansovaya-deyatelnost.html">Финансово-хозяйственная деятельность</a>
+                                <a href="vakantnye-mesta.html">Вакантные места для приема</a>
+                                <a href="dostupnaya-sreda.html">Доступная среда</a>
+                                <a href="mezhdunarodnoe-sotrudnichestvo.html">Международное сотрудничество</a>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="../services.html">Услуги центра</a>
+                            <div class="dropdown-content">
+                                <a href="kursy-povysheniya-kvalifikacii.html">Курсы повышения квалификации</a>
+                                <a href="praktikumy.html">Практикумы</a>
+                                <a href="kursy-dlya-roditeley.html">Курсы для родителей</a>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="../cooperation.html">Сотрудничество</a>
+                            <div class="dropdown-content">
+                                <a href="dlya-specialistov.html">Для специалистов</a>
+                                <a href="dlya-organizaciy.html">Для организаций</a>
+                                <a href="partnerstvo.html">Партнерство</a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="main-info">
+        <div class="container">
+            <div class="info-card">
+                <div class="documents-header">
+                    <i class="fas fa-file-alt"></i>
+                    <h2>Документы</h2>
+                </div>
+                
+                <div class="documents-container">
+                    <ul class="documents-list">
+                        <li>
+                            <a href="../documents/ustav-obrazovatelnoy-organizacii.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Устав образовательной организации</span>
+                                    <span class="document-details">Утвержден: 01.03.2021</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="../documents/svidetelstvo-o-registracii.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Свидетельство о регистрации в налоговом органе</span>
+                                    <span class="document-details">ОГРН: 1212100000000, ИНН: 1102000000</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="../documents/pravila-vnutrennego-trudovogo-rasporyadka.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Правила внутреннего трудового распорядка</span>
+                                    <span class="document-details">Утверждены: 15.03.2021</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="../documents/instrukciya-pojarnoy-bezopasnosti.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Инструкция о мерах пожарной безопасности</span>
+                                    <span class="document-details">Утверждена: 20.03.2021</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="../documents/polozhenie-personalnye-dannye.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Положение о персональных данных</span>
+                                    <span class="document-details">Утверждено: 25.03.2021</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="../documents/polozhenie-dopolnitelnoe-obrazovanie.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Положение о программах дополнительного профессионального образования</span>
+                                    <span class="document-details">Утверждено: 01.04.2021</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="../documents/polozhenie-vnutrenniy-poryadok.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Положение внутреннего порядка обучающихся</span>
+                                    <span class="document-details">Утверждено: 05.04.2021</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="../documents/polozhenie-platnye-uslugi.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Положение об оказании платных образовательных услуг и иных платных услугах</span>
+                                    <span class="document-details">Утверждено: 10.04.2021</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="../documents/pravila-priema-obuchayushchihsya.pdf" target="_blank">
+                                <div class="document-info">
+                                    <span class="document-name">Правила приема обучающихся</span>
+                                    <span class="document-details">Утверждены: 15.04.2021</span>
+                                </div>
+                                <div class="document-actions">
+                                    <span class="download-btn"><i class="fas fa-download"></i> Скачать</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 167000, г. Сыктывкар, ул. Интернациональная, д. 222</p>
+                        <p><i class="fas fa-phone"></i> 8-996-113-16-38</p>
+                        <p><i class="fas fa-phone"></i> 8-912-867-37-37</p>
+                        <p><i class="fas fa-envelope"></i> rostfranchising@gmail.com</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Понедельник - четверг: с 9.00 до 17.15</p>
+                    <p>Пятница: с 9.00 до 17.00</p>
+                    <p>Перерыв: с 13.00 до 14.00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Мы в соцсетях</h3>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-vk"></i></a>
+                    </div>
+                    <p style="margin-top: 20px;">Ждем Вас! Будем рады ответить на ваши вопросы</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 Copyright: Центр повышения квалификации «ПрофиПуть»</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
